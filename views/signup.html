@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Create your Offscape account</title>
+  <meta name="theme-color" content="#ea580c">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-body" data-auth-mode="signup">
+  <main class="auth-wrap">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="auth-brand">
+        <span class="auth-brand-dot" aria-hidden="true"></span>
+        <span>Offscape</span>
+      </div>
+      <span class="auth-pill auth-pill--teal">Early Access</span>
+      <h1 id="authTitle">Join Offscape</h1>
+      <p class="auth-sub">Create your account for live trips, dispatch queues, and cabinet access.</p>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="auth-field">
+          <label for="signupName">Full Name</label>
+          <input id="signupName" name="name" type="text" autocomplete="name" placeholder="Tunde Adeyemi" required>
+        </div>
+        <div class="auth-field">
+          <label for="signupRole">Role</label>
+          <select id="signupRole" name="role">
+            <option value="Rider" selected>Rider</option>
+            <option value="Merchant">Merchant</option>
+            <option value="Customer">Customer</option>
+          </select>
+        </div>
+        <div class="auth-field">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@offscape.app" required>
+        </div>
+        <div class="auth-field">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+        </div>
+        <button class="auth-btn auth-btn--primary" type="submit" id="signupSubmitBtn">
+          Create Account
+        </button>
+      </form>
+
+      <button class="auth-btn auth-btn--teal" type="button" id="googleSignupBtn">
+        Sign up with Google (Soon)
+      </button>
+
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+
+      <div class="auth-actions">
+        <a class="auth-link-btn" href="/views/cabinet.html">Preview the Cabinet</a>
+        <a class="auth-link" href="/signin.html">Already have an account? Sign in</a>
+        <a class="auth-link" href="/">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/signup.js"></script>
+</body>
+</html>

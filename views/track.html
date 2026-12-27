@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offscape — Live Tracking</title>
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@600,700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="portal-body track-theme">
+
+  <!-- Slim Sticky Header -->
+  <header class="p-header">
+    <div class="p-container p-nav">
+      <a href="/" class="p-logo" aria-label="Offscape Home">
+        <span class="p-logo-mark">Off<span>scape</span></span>
+        <span class="p-logo-tag">Track</span>
+      </a>
+
+      <div class="p-nav-right">
+        <div class="p-status-pill live" id="track-live-pill">
+          <span class="p-dot"></span>
+          <span>Live Updates</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Tracking Workspace -->
+  <main class="p-wrap">
+    <div class="p-container">
+
+      <!-- Page Hero / Tracking Reference -->
+      <section class="p-hero-bar">
+        <div class="p-hero-meta">
+          <span class="p-eyebrow">Real-Time Shipment View</span>
+          <h1>Track Your <span class="hl">Delivery</span></h1>
+          <p class="p-sub">Follow your package route, courier progress, and estimated arrival window.</p>
+        </div>
+
+        <div class="p-token-card">
+          <span class="p-token-label">Tracking Token</span>
+          <div class="p-token-value mono">
+            <span id="tok">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Tracking Container (matches Offscape tracking layout) -->
+      <div class="p-tracking-shell">
+
+        <!-- Map Area -->
+        <div class="p-map-viewport p-map-tall" aria-label="Live package tracking map">
+          <div class="p-map-grid"></div>
+          <div class="p-map-road h1"></div>
+          <div class="p-map-road h2"></div>
+          <div class="p-map-road v1"></div>
+          <div class="p-map-road v2"></div>
+          <div class="p-map-route"></div>
+
+          <div class="p-pin origin">
+            <span class="p-pin-label">Origin</span>
+          </div>
+          <div class="p-pin current">
+            <span class="p-pin-label">In Transit</span>
+          </div>
+          <div class="p-pin dest">
+            <span class="p-pin-label">Destination</span>
+          </div>
+
+          <div class="p-map-overlay-card">
+            <span class="p-overlay-label">Estimated Arrival</span>
+            <strong class="p-overlay-val mono" id="track-eta">Arriving Soon</strong>
+          </div>
+        </div>
+
+        <!-- Info Sidebar -->
+        <aside class="p-track-info">
+
+          <div class="p-track-id-row">
+            <span class="p-track-chip mono" id="track-ref">ID: PENDING</span>
+            <div class="p-live-status">
+              <span class="p-live-dot"></span>
+              <span class="p-live-text" id="track-status-text">In Transit</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="p-progress-block">
+            <div class="p-progress-head">
+              <span class="p-progress-label">Delivery Progress</span>
+              <span class="mono p-progress-pct" id="track-pct">65%</span>
+            </div>
+            <div class="p-progress-bar">
+              <div class="p-progress-fill" id="track-fill" style="width: 65%;"></div>
+            </div>
+          </div>
+
+          <!-- Milestones Timeline -->
+          <div class="p-milestones" id="track-milestones">
+            <div class="p-milestone done">
+              <span class="p-ms-icon done">✓</span>
+              <div class="p-ms-copy">
+                <span class="p-ms-text">Order Confirmed</span>
+                <span class="p-ms-time mono">Completed</span>
+              </div>
+            </div>
+
+            <div class="p-milestone done">
+              <span class="p-ms-icon done">✓</span>
+              <div class="p-ms-copy">
+                <span class="p-ms-text">Picked Up by Courier</span>
+                <span class="p-ms-time mono">Completed</span>
+              </div>
+            </div>
+
+            <div class="p-milestone active">
+              <span class="p-ms-icon active">•</span>
+              <div class="p-ms-copy">
+                <span class="p-ms-text">In Transit to Destination</span>
+                <span class="p-ms-time mono">Live now</span>
+              </div>
+            </div>
+
+            <div class="p-milestone pending">
+              <span class="p-ms-icon pending">4</span>
+              <div class="p-ms-copy">
+                <span class="p-ms-text">Delivered</span>
+                <span class="p-ms-time mono">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipment Details -->
+          <div class="p-detail-list compact">
+            <div class="p-detail-row">
+              <span class="p-detail-label">From</span>
+              <span class="p-detail-val" id="track-origin">—</span>
+            </div>
+            <div class="p-detail-row">
+              <span class="p-detail-label">To</span>
+              <span class="p-detail-val" id="track-dest">—</span>
+            </div>
+            <div class="p-detail-row">
+              <span class="p-detail-label">Service</span>
+              <span class="p-detail-val" id="track-service">Express Dispatch</span>
+            </div>
+          </div>
+
+          <!-- Assigned Rider Card -->
+          <div class="p-rider-card">
+            <div class="p-rider-avatar" id="rider-initials">OS</div>
+            <div class="p-rider-meta">
+              <strong id="rider-name">Offscape Pickman</strong>
+              <span id="rider-vehicle">Verified Dispatch Courier</span>
+            </div>
+            <button type="button" class="p-btn p-btn-ghost p-btn-sm" id="btn-refresh-track">
+              Refresh
+            </button>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="p-footer">
+    <div class="p-container p-footer-inner">
+      <span>&copy; 2026 Offscape Logistics</span>
+      <span class="mono p-footer-meta">Live Tracking Portal</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offscape — Rider Portal</title>
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@600,700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="portal-body ride-theme">
+
+  <!-- Slim Sticky Header -->
+  <header class="p-header">
+    <div class="p-container p-nav">
+      <a href="/" class="p-logo" aria-label="Offscape Home">
+        <span class="p-logo-mark">Off<span>scape</span></span>
+        <span class="p-logo-tag">Rider</span>
+      </a>
+
+      <div class="p-nav-right">
+        <div class="p-status-pill online" id="rider-status-pill">
+          <span class="p-dot"></span>
+          <span>Live Dispatch</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="p-wrap">
+    <div class="p-container">
+
+      <!-- Page Hero / Job Header -->
+      <section class="p-hero-bar">
+        <div class="p-hero-meta">
+          <span class="p-eyebrow">Active Assignment</span>
+          <h1>Delivery Job <span class="hl">Board</span></h1>
+          <p class="p-sub">Review pickup and drop-off details, update trip milestones, and confirm handoff.</p>
+        </div>
+
+        <div class="p-token-card">
+          <span class="p-token-label">Session / Dispatch Token</span>
+          <div class="p-token-value mono">
+            <span id="tok">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Grid -->
+      <div class="p-grid">
+
+        <!-- Left Column: Map & Route Actions -->
+        <section class="p-col-main">
+
+          <!-- Interactive Route Preview -->
+          <div class="p-card p-map-card">
+            <div class="p-card-head">
+              <div class="p-head-title">
+                <h2>Route Overview</h2>
+                <span class="p-badge turquoise">GPS Ready</span>
+              </div>
+              <span class="mono p-muted" id="ride-eta">ETA — min</span>
+            </div>
+
+            <div class="p-map-viewport" aria-label="Delivery route map preview">
+              <div class="p-map-grid"></div>
+              <div class="p-map-road h1"></div>
+              <div class="p-map-road h2"></div>
+              <div class="p-map-road v1"></div>
+              <div class="p-map-road v2"></div>
+              <div class="p-map-route"></div>
+
+              <div class="p-pin origin">
+                <span class="p-pin-label">Pickup</span>
+              </div>
+              <div class="p-pin current">
+                <span class="p-pin-label">Rider</span>
+              </div>
+              <div class="p-pin dest">
+                <span class="p-pin-label">Drop-off</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rider Action Controls -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2>Trip Actions</h2>
+              <span class="p-muted-sm">Update status in real time</span>
+            </div>
+
+            <div class="p-action-grid">
+              <button type="button" class="p-btn p-btn-primary p-btn-lg" id="btn-accept-ride">
+                Accept &amp; Start Pickup
+              </button>
+              <button type="button" class="p-btn p-btn-outline p-btn-lg" id="btn-arrived-pickup">
+                Mark Arrived at Pickup
+              </button>
+              <button type="button" class="p-btn p-btn-dark p-btn-lg" id="btn-complete-ride">
+                Confirm Drop-off
+              </button>
+            </div>
+
+            <!-- OTP / Proof of Delivery -->
+            <div class="p-pod-box">
+              <label for="pod-code" class="p-label">Handoff Verification Code (Optional)</label>
+              <div class="p-inline-form">
+                <input
+                  type="text"
+                  id="pod-code"
+                  class="p-input mono"
+                  placeholder="Enter 4–6 digit delivery PIN"
+                  maxlength="8"
+                  autocomplete="off"
+                >
+                <button type="button" class="p-btn p-btn-ghost" id="btn-verify-pin">Verify</button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Column: Job Specs, Stops & Contacts -->
+        <aside class="p-col-side">
+
+          <!-- Earnings & Metrics -->
+          <div class="p-card p-summary-card">
+            <div class="p-stat-pair">
+              <div class="p-stat-box">
+                <span class="p-stat-label">Estimated Payout</span>
+                <strong class="p-stat-val orange mono" id="ride-fare">₦0.00</strong>
+              </div>
+              <div class="p-stat-box">
+                <span class="p-stat-label">Distance</span>
+                <strong class="p-stat-val mono" id="ride-distance">0.0 km</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Route Stops -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2>Stops</h2>
+              <span class="p-badge success" id="ride-step-badge">Assigned</span>
+            </div>
+
+            <div class="p-stops">
+              <div class="p-stop">
+                <div class="p-stop-marker origin">A</div>
+                <div class="p-stop-body">
+                  <span class="p-stop-tag">Pickup Location</span>
+                  <strong id="pickup-address">Awaiting dispatch details…</strong>
+                  <span class="p-stop-note" id="pickup-contact">Merchant / Sender</span>
+                </div>
+              </div>
+
+              <div class="p-stop-connector"></div>
+
+              <div class="p-stop">
+                <div class="p-stop-marker dest">B</div>
+                <div class="p-stop-body">
+                  <span class="p-stop-tag">Drop-off Location</span>
+                  <strong id="dropoff-address">Awaiting dispatch details…</strong>
+                  <span class="p-stop-note" id="dropoff-contact">Customer / Recipient</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Details -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2>Order Details</h2>
+            </div>
+
+            <div class="p-detail-list">
+              <div class="p-detail-row">
+                <span class="p-detail-label">Order ID</span>
+                <span class="p-detail-val mono" id="ride-order-id">—</span>
+              </div>
+              <div class="p-detail-row">
+                <span class="p-detail-label">Package Type</span>
+                <span class="p-detail-val" id="ride-package">Standard Parcel</span>
+              </div>
+              <div class="p-detail-row">
+                <span class="p-detail-label">Payment</span>
+                <span class="p-detail-val" id="ride-payment">Prepaid</span>
+              </div>
+              <div class="p-detail-row">
+                <span class="p-detail-label">Notes</span>
+                <span class="p-detail-val" id="ride-notes">Handle with care</span>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="p-footer">
+    <div class="p-container p-footer-inner">
+      <span>&copy; 2026 Offscape Logistics</span>
+      <span class="mono p-footer-meta">Rider Dispatch Portal</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

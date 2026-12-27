@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OffScape Logistics — Ibadan & Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Switzer:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="./css/global.css">
+<link rel="stylesheet" href="./css/landing.css">
+<link rel="stylesheet" href="./css/auth.css">
+<link rel="stylesheet" href="./css/dashboard.css">
+<link rel="stylesheet" href="./css/home.css">
+</head>
+<body>
+
+<!-- HEADER — slim 48px -->
+<header class="header" id="siteHeader">
+  <nav class="container nav">
+    <div class="logo" onclick="switchPage('home')">
+      <div>
+        <img style="height: 50px; width: auto; cursor: pointer" src="/assets/images/OffScape_Logo.png" alt="OffScape Logo">
+        <div class="logo-mark"></div>
+        <div class="logo-tag">Logistics</div>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="tracking">Map Track</a></li>
+      <li><a href="#" data-page="services">Logistics</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-btns">
+      <button class="btn-nav-ghost" onclick="nav('/signin')">
+        <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Sign In
+      </button>
+      <button class="btn-nav-solid" onclick="nav('/signup')">Get Started</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <ul>
+    <li><a href="#" data-page="home">Home</a></li>
+    <li><a href="#" data-page="tracking">Map Track</a></li>
+    <li><a href="#" data-page="services">Services</a></li>
+    <li><a href="#" data-page="about">About</a></li>
+    <li><a href="#" data-page="contact">Contact</a></li>
+    <li><a href="#" onclick="nav('/signin')">Sign In</a></li>
+    <li><a href="#" onclick="nav('/signup')" style="color:var(--red);font-weight:700">Get Started</a></li>
+  </ul>
+</div>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- SPA -->
+<div id="app">
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+
+  <!-- ══════════════════════════════════
+       HERO — 4 SLIDES WITH BG IMAGES
+  ══════════════════════════════════════ -->
+  <section class="hero" id="heroSection">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-slides" id="heroSlides">
+
+      <!-- Slide 1: Track Live -->
+      <div class="hero-slide active" id="slide-0">
+        <div class="slide-bg-img slide-bg-img-1"></div>
+        <div class="slide-grid"></div>
+        <div class="container" style="position:relative;z-index:4;width:100%;padding-top:48px">
+          <div class="hero-content">
+            <div class="hero-badge" style="margin-top: 40px;"><span class="pulse-dot"></span> Live Tracking Beta · Ibadan &amp; Lagos</div>
+            <h1>Track Live,<br><span class="hl">Like It's</span><br>Near You.</h1>
+            <p class="hero-sub">Create a trip, send your rider a WhatsApp link, and your customer watches the delivery move on a live map. No app to install and no login for riders or customers.</p>
+            <div class="hero-roles">
+              <span class="role-pill c"><i class="fa-solid fa-user"></i> Customer</span>
+              <span class="role-pill m"><i class="fa-solid fa-store"></i> Merchant</span>
+              <span class="role-pill r"><i class="fa-solid fa-motorcycle"></i> Pickman </span>
+            </div>
+            <div class="hero-btns">
+              <button class="btn btn-primary btn-lg" onclick="nav('/signup')">Get Started Free →</button>
+              <button class="btn btn-lg btn-white" onclick="switchPage('tracking')">See Live Tracking</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">Free trips to start</div></div>
+              <div class="stat-item"><div class="stat-num">1 tap</div><div class="stat-label">Rider link on WhatsApp</div></div>
+              <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Apps for customers to install</div></div>
+              <div class="stat-item"><div class="stat-num">₦0</div><div class="stat-label">Setup Fee</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Secure Payments (coming soon) -->
+      <div class="hero-slide" id="slide-1">
+        <div class="slide-bg-img slide-bg-img-2"></div>
+        <div class="slide-grid"></div>
+        <div class="container" style="position:relative;z-index:4;width:100%;padding-top:48px">
+          <div class="hero-content">
+            <div class="hero-badge" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fcd34d">
+              <span class="pulse-dot" style="background:#f59e0b"></span> Escrow Payments · Coming Soon
+            </div>
+            <h1>Secure<br><span style="color:#f59e0b">Payments,</span><br>Coming Soon.</h1>
+            <p class="hero-sub">Escrow payments are on our roadmap: your money held safely until delivery is confirmed. For now, customers pay merchants directly and riders are paid directly. We will launch payments once live tracking is proven.</p>
+            <div class="hero-roles">
+              <span class="role-pill c"><i class="fa-solid fa-user"></i> Customer</span>
+              <span class="role-pill m"><i class="fa-solid fa-store"></i> Merchant</span>
+              <span class="role-pill r"><i class="fa-solid fa-motorcycle"></i> Pickman</span>
+            </div>
+            <div class="hero-btns">
+              <button class="btn btn-lg" style="background:#f59e0b;color:#111;border-color:#f59e0b;font-weight:800" onclick="nav('/signup')">Open Merchant Account</button>
+              <button class="btn btn-lg btn-white" onclick="switchPage('services')">See All Services</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item"><div class="stat-num" style="color:#f59e0b">Soon</div><div class="stat-label">Escrow protection</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#f59e0b">Soon</div><div class="stat-label">Card, transfer &amp; USSD</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#f59e0b">Soon</div><div class="stat-label">Instant rider payouts</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#f59e0b">Soon</div><div class="stat-label">Wallet</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Ready in minutes -->
+      <div class="hero-slide" id="slide-2">
+        <div class="slide-bg-img slide-bg-img-3"></div>
+        <div class="slide-grid"></div>
+        <div class="container" style="position:relative;z-index:4;width:100%;padding-top:48px">
+          <div class="hero-content">
+            <div class="hero-badge" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#6ee7b7">
+              <span class="pulse-dot" style="background:#10b981"></span> No App Needed
+            </div>
+            <h1>Lightning-<br><span style="color:#10b981">Fast</span><br>Setup.</h1>
+            <p class="hero-sub">Create a trip in about a minute. Your rider taps a link, your customer taps a link. Nothing to download and no login for either of them. More cities and express delivery options are coming soon.</p>
+            <div class="hero-roles">
+              <span class="role-pill c"><i class="fa-solid fa-user"></i> Customer</span>
+              <span class="role-pill m"><i class="fa-solid fa-store"></i> Merchant</span>
+              <span class="role-pill r"><i class="fa-solid fa-motorcycle"></i> Pickman</span>
+            </div>
+            <div class="hero-btns">
+              <button class="btn btn-lg" style="background:#10b981;color:#fff;border-color:#10b981;font-weight:800" onclick="nav('/signup')">Join Now — It's Free</button>
+              <button class="btn btn-lg btn-white" onclick="switchPage('tracking')">See Demo</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item"><div class="stat-num" style="color:#10b981">~1 min</div><div class="stat-label">To create a trip</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#10b981">0</div><div class="stat-label">Apps to install</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#10b981">10</div><div class="stat-label">Free trips</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#10b981">Soon</div><div class="stat-label">More cities</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Premium Service (coming soon) -->
+      <div class="hero-slide" id="slide-3">
+        <div class="slide-bg-img slide-bg-img-4"></div>
+        <div class="slide-grid"></div>
+        <div class="container" style="position:relative;z-index:4;width:100%;padding-top:48px">
+          <div class="hero-content">
+            <div class="hero-badge" style="background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.3);color:#c4b5fd">
+              <span class="pulse-dot" style="background:#8b5cf6"></span> Premium Service · Coming Soon
+            </div>
+            <h1>Premium<br><span style="color:#c4b5fd">Service</span><br>Excellence.</h1>
+            <p class="hero-sub">Volume discounts, a business dashboard, rider verification, API access and a business community are planned. The Clay Mic Podcast is where we share what we learn along the way.</p>
+            <div class="hero-roles">
+              <span class="role-pill c"><i class="fa-solid fa-user"></i> Customer</span>
+              <span class="role-pill m"><i class="fa-solid fa-store"></i> Merchant</span>
+              <span class="role-pill r"><i class="fa-solid fa-motorcycle"></i> Pickman</span>
+            </div>
+            <div class="hero-btns">
+              <button class="btn btn-lg" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#8b5cf6;font-weight:800" onclick="nav('/signup')">Join Early →</button>
+              <button class="btn btn-lg btn-white" onclick="switchPage('about')">Learn More</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item"><div class="stat-num" style="color:#c4b5fd">Soon</div><div class="stat-label">KYC verified pickmans</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#c4b5fd">Soon</div><div class="stat-label">API integration</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#c4b5fd">Soon</div><div class="stat-label">Business community</div></div>
+              <div class="stat-item"><div class="stat-num" style="color:#c4b5fd">Podcast</div><div class="stat-label">Clay Mic</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /hero-slides -->
+
+    <!-- Dots -->
+    <div class="hero-dots">
+      <div class="hero-dot active" onclick="goToSlide(0)"></div>
+      <div class="hero-dot" onclick="goToSlide(1)"></div>
+      <div class="hero-dot" onclick="goToSlide(2)"></div>
+      <div class="hero-dot" onclick="goToSlide(3)"></div>
+    </div>
+
+    <!-- Arrows -->
+    <div class="hero-arrows">
+      <button class="hero-arr" onclick="prevSlide()">▲</button>
+      <button class="hero-arr" onclick="nextSlide()">▼</button>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow">Platform Features</div>
+        <h2>Everything you need to <span class="hl">move faster</span></h2>
+        <p>Designed from scratch for Lagos and Ibadan. Live tracking is available now, and the rest is on the way.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-satellite-dish"></i></div><h3>Live GPS Tracking</h3><p>Watch your pickman move on the map in real time. Merchant, customer, and pickman all see the same live trip, so there is no guesswork.</p><div class="feat-tag">AVAILABLE NOW</div></div>
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-credit-card"></i></div><h3>Paystack Payments</h3><p>Pay securely via card, bank transfer, or USSD, with funds held in escrow until delivery is confirmed. For now, payments happen directly between people.</p><div class="feat-tag">COMING SOON</div></div>
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Airtime → Cash</h3><p>Convert MTN, Airtel, Glo, or 9mobile airtime to wallet cash and withdraw to a Nigerian bank. We will announce it when it is ready.</p><div class="feat-tag">COMING SOON</div></div>
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-motorcycle"></i></div><h3>Verified Pickmans</h3><p>Rider verification with NIN, vehicle details and a guarantor form is planned, so there is accountability for every pickman.</p><div class="feat-tag">COMING SOON</div></div>
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-store"></i></div><h3>Merchant Dashboard</h3><p>Sign in with Google, create live trips, share the rider link on WhatsApp, and see every delivery's status in one place. 10 free trips to start.</p><div class="feat-tag">AVAILABLE NOW</div></div>
+        <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-bolt"></i></div><h3>Instant Payouts</h3><p>Pickmans will be paid immediately after delivery confirmation once payments launch.</p><div class="feat-tag">COMING SOON</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW THE WEB APP WORKS -->
+  <section class="how-web">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow" style="background:rgba(230,57,70,.18);border-color:rgba(230,57,70,.3)">How It Works</div>
+        <h2>From order to doorstep in <span class="hl">four steps</span></h2>
+        <p>The OffScape live tracking experience: simple, transparent, and fast.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step"><div class="step-circle" data-n="1"><i class="fa-solid fa-box"></i></div><h3>Create a Trip</h3><p>Sign in with Google, enter your rider's name and phone number, and drop a pin on the map where the package is going.</p></div>
+        <div class="how-step"><div class="step-circle" data-n="2"><i class="fa-solid fa-motorcycle"></i></div><h3>Share the Rider Link</h3><p>One tap sends your rider a WhatsApp link. No app to install and no account to create.</p></div>
+        <div class="how-step"><div class="step-circle" data-n="3"><i class="fa-solid fa-location-dot"></i></div><h3>Track in Real Time</h3><p>Your rider taps Start and shares live GPS from their phone. Your customer opens a link and watches the map.</p></div>
+        <div class="how-step"><div class="step-circle" data-n="4"><i class="fa-solid fa-circle-check"></i></div><h3>Delivery Completed</h3><p>The rider completes the delivery once near the drop-off pin. The link closes and the trip lands in your history.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS — Tabs -->
+  <section class="how">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow">Your Role</div>
+        <h2>Simple for every role. <span class="hl">Powerful</span> under the hood.</h2>
+      </div>
+      <div class="how-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-customer')"><i class="fa-solid fa-user"></i> Customers</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-merchant')"><i class="fa-solid fa-store"></i> Merchants</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-pickman')"><i class="fa-solid fa-motorcycle"></i> Pickman </button>
+      </div>
+      <div class="tab-panel active" id="tab-customer">
+        <div class="step-card"><div class="step-num">1</div><h4>Open Your Link</h4><p>Your merchant sends you a tracking link. Open it on any phone. No app and no login.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h4>Watch Live</h4><p>See your pickman move on the map in real time, with distance left and an estimated arrival.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h4>Call Your Rider</h4><p>Tap once to call the pickman if you need to guide them to your door.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h4>Delivered</h4><p>When the package arrives, the page shows Delivered and the link closes. Customer accounts, wallet and ratings are coming soon.</p></div>
+      </div>
+      <div class="tab-panel" id="tab-merchant">
+        <div class="step-card"><div class="step-num">1</div><h4>Create a Trip</h4><p>Sign in with Google and get 10 free trips. Add your rider and drop a pin at the delivery address.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h4>Share on WhatsApp</h4><p>Send the rider link in one tap, and send your customer the tracking link.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h4>Monitor Live</h4><p>Watch delivery progress from your Cabinet and call your pickman directly.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h4>Delivery Confirmed</h4><p>Completed trips move to your history. Payments, product stories and bidding are coming soon.</p></div>
+      </div>
+      <div class="tab-panel" id="tab-pickman">
+        <div class="step-card"><div class="step-num">1</div><h4>Open the Link</h4><p>Your merchant sends you a WhatsApp link. No account is needed right now.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h4>Start Live Tracking</h4><p>Allow location and tap Start. Keep the page open while you ride.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h4>Deliver</h4><p>Your customer follows you live, so fewer "where are you?" calls.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h4>Complete Delivery</h4><p>Tap Complete once you are near the drop-off pin. Verified profiles and earnings tools are coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow">Our Services</div>
+        <h2>Everything your business <span class="hl">needs to deliver</span></h2>
+        <p>Live tracking is ready now. More logistics tools are coming soon.</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-location-dot"></i></div><h3>Live Delivery Tracking</h3><p>Merchant, rider and customer all see the same live map, from pickup to doorstep.</p><ul class="srv-list"><li>Rider shares live GPS from a phone browser</li><li>Customer watches with a simple link, no login</li><li>Link closes after delivery</li></ul></div>
+        <div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-lock"></i></div><h3>Escrow Payment Protection (Coming Soon)</h3><p>Escrow payments are on our roadmap. Until then, customers pay merchants directly.</p><ul class="srv-list"><li>Card, transfer and USSD checkout: coming soon</li><li>Funds held until delivery is confirmed: coming soon</li><li>Instant rider payouts: coming soon</li></ul></div>
+        <div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-building"></i></div><h3>Business Merchant Tools</h3><p>Create trips, share links on WhatsApp and keep a history of every delivery in your Cabinet.</p><ul class="srv-list"><li>10 free live trips to start</li><li>Trip history and delivery status</li><li>Bulk scheduling and pickman bidding: coming soon</li></ul></div>
+      </div>
+      <div style="text-align:center;margin-top:36px"><button class="btn btn-primary btn-lg" onclick="switchPage('services')">View All Services →</button></div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="roles-section">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow">Choose Your Role</div>
+        <h2>One platform, <span class="hl">three</span> powerful modes.</h2>
+        <p>Merchants sign in today. Customers and riders join with a link, and their own accounts are coming soon.</p>
+      </div>
+      <div class="roles-grid">
+        <div class="role-card customer" onclick="nav('/signup')">
+          <div class="role-icon"><i class="fa-solid fa-user"></i></div>
+          <h3>Customer</h3>
+          <p>No account needed. Open the tracking link your merchant sends and watch your delivery live. Customer accounts, wallet and airtime-to-cash are coming soon.</p>
+          <button class="btn btn-full" style="background:transparent;color:var(--customer);border:1.5px solid var(--customer)">Customer Accounts: Coming Soon</button>
+        </div>
+        <div class="role-card merchant" onclick="nav('/signup')">
+          <div class="role-icon"><i class="fa-solid fa-store"></i></div>
+          <h3>Merchant</h3>
+          <p>Create live trips, share links on WhatsApp and watch every delivery from one dashboard. Sign in with Google and get 10 free trips.</p>
+          <button class="btn btn-full" style="background:transparent;color:var(--merchant);border:1.5px solid var(--merchant)">Sign Up as Merchant →</button>
+        </div>
+        <div class="role-card pickman" onclick="nav('/signup')">
+          <div class="role-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <h3>Pickman</h3>
+          <p>No account needed today. Open the link your merchant sends, tap Start Live Tracking and deliver. Rider accounts, job alerts and payouts are coming soon.</p>
+          <button class="btn btn-full" style="background:transparent;color:var(--pickman);border:1.5px solid var(--pickman)">Pickman Accounts: Coming Soon</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       TESTIMONIALS — placeholders until the first launch test is done
+  ══════════════════════════════════════ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-hd">
+        <div class="eyebrow">Real Stories</div>
+        <h2>Why do people <span class="hl">choose us?</span></h2>
+        <p>Stories from our first merchants, pickmans and customers will appear here after our launch test.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">Coming soon</div>
+          <p class="testi-text">"Your story could be here. Be one of our first merchants and tell us how giving customers a live map changes your deliveries."</p>
+          <div class="testi-author">
+            <img class="testi-avatar-img" src="/assets/images/profile-img1.jpg" alt="First merchant" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="testi-avatar-fallback" style="display:none">M</div>
+            <div><strong>Our First Merchant</strong><span>Ibadan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">Coming soon</div>
+          <p class="testi-text">"We are running a launch test with real merchants, riders and customers. Their honest feedback will be shared here."</p>
+          <div class="testi-author">
+            <img class="testi-avatar-img" src="/assets/images/profile-img2b.png" alt="First sales manager" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="testi-avatar-fallback" style="display:none">S</div>
+            <div><strong>Our First Sales Team</strong><span>Lagos</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">Coming soon</div>
+          <p class="testi-text">"Customers who track their orders live trust the business more. We will share real results as soon as we have them."</p>
+          <div class="testi-author">
+            <img class="testi-avatar-img" src="/assets/images/profile-img3.png" alt="First business owner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="testi-avatar-fallback" style="display:none">B</div>
+            <div><strong>Our First Business Owner</strong><span>Ibadan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">Coming soon</div>
+          <p class="testi-text">"Pickmans, tell us what it is like to share your live trip with a customer. Your experience will help shape OffScape."</p>
+          <div class="testi-author">
+            <img class="testi-avatar-img" src="/assets/images/profile-img4b.png" alt="First pickman" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="testi-avatar-fallback" style="display:none">P</div>
+            <div><strong>Our First Pickman</strong><span>Lagos Island</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION (Homepage) -->
+  <section class="about-home">
+    <div class="container">
+      <div class="about-home-inner">
+        <div class="about-left">
+          <div class="eyebrow-light">About OffScape</div>
+          <h2>Born from frustration,<br><span>built for success.</span></h2>
+          <p>We started OffScape because we know what it feels like to have your business reputation hang in the balance of an unreliable delivery: lost packages, unanswered calls, frustrated customers.</p>
+          <p>We are starting with the problem we hear the most, "where is my package?", and answering it with live GPS that merchants, riders and customers can all see. Escrow payments, KYC verification and more are planned for after live tracking is proven.</p>
+          <p>Not a foreign app adapted for Nigeria. Designed from day one for the realities of doing business in Lagos and Ibadan.</p>
+          <div class="about-trust-row">
+            <div class="trust-pill"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>KYC Verified Pickmans (Soon)</span></div>
+            <div class="trust-pill"><i class="fa-solid fa-lock" style="color:var(--red)"></i><span>Escrow Protected (Soon)</span></div>
+            <div class="trust-pill"><i class="fa-solid fa-satellite-dish" style="color:var(--blue)"></i><span>Real-Time GPS</span></div>
+            <div class="trust-pill"><i class="fa-solid fa-flag" style="color:var(--warn)"></i><span>Built for Nigeria</span></div>
+          </div>
+        </div>
+        <!-- Phone Mockup -->
+        <div class="phone-mockup">
+          <div style="position:relative">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span class="ph-status-l">9:41 AM</span>
+                  <div class="ph-status-r"><div class="ph-bat"></div></div>
+                </div>
+                <div class="ph-map">
+                  <div class="ph-map-grid"></div>
+                  <div class="ph-road h" style="top:35%;left:0;right:0"></div>
+                  <div class="ph-road h" style="top:65%;left:0;right:0"></div>
+                  <div class="ph-road v" style="left:28%;top:0;bottom:0"></div>
+                  <div class="ph-road v" style="left:65%;top:0;bottom:0"></div>
+                  <div class="ph-route"></div>
+                  <div class="ph-pin o"></div>
+                  <div class="ph-pin c"></div>
+                  <div class="ph-pin d"></div>
+                </div>
+                <div class="ph-cards">
+                  <div class="ph-track-card">
+                    <div class="ph-track-id">Sample trip</div>
+                    <div class="ph-track-route">Ibadan → Victoria Island, Lagos</div>
+                    <div class="ph-mini-bar"><div class="ph-mini-fill"></div></div>
+                    <div class="ph-live-badge"><div class="ph-live-dot"></div>Live · En Route</div>
+                  </div>
+                  <div class="ph-pickman-card">
+                    <div class="ph-pickman-av">A</div>
+                    <div>
+                      <div class="ph-pickman-name">Sample Pickman</div>
+                      <div class="ph-pickman-eta">ETA and distance update live on your trip</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-float-1"><div class="pf-label">LIVE TRACKING</div><div class="pf-val green">ON</div></div>
+            <div class="phone-float-2"><div class="pf-label">FREE TRIPS</div><div class="pf-val red">10</div></div>
+            <div class="phone-float-3"><div class="pf-label">APP NEEDED</div><div class="pf-val">NO</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <h2>Lagos never sleeps.<br>Neither does OffScape.</h2>
+      <p>Be among the first merchants to give your customers a live map. 10 free trips to start.</p>
+      <div class="cta-btns">
+        <button class="btn btn-primary btn-lg" onclick="nav('/signup')">Register Now — It's Free</button>
+        <button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)" onclick="nav('/signin')">Sign In →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       NEWSLETTER — from first HTML
+  ══════════════════════════════════════ -->
+  <section class="newsletter" id="newsletter">
+    <div class="container">
+      <div class="newsletter-content">
+        <div class="eyebrow" style="background:rgba(230,57,70,.18);border-color:rgba(230,57,70,.3)">Stay Updated</div>
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Get delivery tips, special offers, service updates, and exclusive OffScape news delivered straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm" onsubmit="submitNewsletter(event)">
+          <div class="name-fields">
+            <div>
+              <input type="text" name="firstName" placeholder="First Name" required />
+              <small id="fnError"></small>
+            </div>
+            <div>
+              <input type="text" name="lastName" placeholder="Last Name" required />
+              <small id="lnError"></small>
+            </div>
+          </div>
+          <div class="email-subscribe">
+            <input type="email" name="email" placeholder="Enter your email address" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CLAY MIC PODCAST — from first HTML
+  ══════════════════════════════════════ -->
+  <section class="podcast-section" id="podcast">
+    <div class="container">
+      <div class="podcast-inner">
+        <!-- Vinyl Disk Visual -->
+        <div class="podcast-visual">
+          <div class="vinyl-outer">
+            <div class="vinyl-groove"></div>
+            <div class="vinyl-groove"></div>
+            <div class="vinyl-groove"></div>
+            <div class="vinyl-center">🎙️</div>
+          </div>
+          <div class="sound-waves">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+        </div>
+        <!-- Podcast Content -->
+        <div class="podcast-content">
+          <div class="eyebrow">🎙️ Clay Mic Podcast</div>
+          <h3>Tune In. Grow.<br><span>Build with us.</span></h3>
+          <p>Free episodes packed with business advice, problem-solving tips, and OffScape platform updates that directly benefit you as a merchant, pickman, or customer. Episodes are launching soon.</p>
+          <p>Join our community of Nigerian business owners and be the first to hear when new episodes go live. Subscribe and never miss one.</p>
+          <div class="podcast-btns">
+            <button class="btn btn-primary btn-lg" onclick="nav('/signup')">Become a Member →</button>
+            <button class="btn btn-lg" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.15)" onclick="toast('Podcast episodes coming soon!','info')">
+              <i class="fa-solid fa-play"></i> <a href="https://open.spotify.com/show/13c1zqnKUuTCWG7HPcUcGM"> Listen Now </a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ══ TRACKING ══ -->
+<div class="page" id="page-tracking">
+  <div class="tracking-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin:0 auto 20px;width:fit-content"><span class="pulse-dot"></span> Live Tracking Beta</div>
+      <h1>Track Your Package Live</h1>
+      <p>Real-time GPS visibility from pickup to delivery.</p>
+      <div class="track-input-wrap">
+        <span style="font-size:16px;color:rgba(255,255,255,.5)"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input type="text" placeholder="Paste your tracking link here" id="trackInput"/>
+        <button class="btn btn-primary btn-sm" onclick="trackPackage()">Track</button>
+      </div>
+    </div>
+  </div>
+  <div class="tracking-demo-wrap">
+    <div class="container">
+      <div class="section-hd" style="margin-bottom:36px">
+        <div class="eyebrow">Sample Demo</div>
+        <h2>Watch delivery in <span class="hl">real time</span></h2>
+        <p>A sample trip showing how OffScape tracks a package from Ibadan to Lagos. Your real trips look like this, with your own rider's live position.</p>
+      </div>
+      <div class="tracking-container">
+        <div class="map-area">
+          <div class="map-grid"></div>
+          <div class="map-road h1"></div><div class="map-road h2"></div>
+          <div class="map-road v1"></div><div class="map-road v2"></div>
+          <div class="map-route"></div>
+          <div class="map-pin origin"><div class="pin-label">Ibadan Hub</div></div>
+          <div class="map-pin current"><div class="pin-label">En Route</div></div>
+          <div class="map-pin dest"><div class="pin-label">Lagos Delivery</div></div>
+        </div>
+        <div class="track-info">
+          <div class="track-id-row">
+            <h3 style="font-size:17px;font-weight:800">Live Tracking (Sample)</h3>
+            <span class="track-id">#OSC-2024-0892</span>
+          </div>
+          <div class="status-live"><div class="live-dot"></div><div class="status-label">In Transit</div></div>
+          <div class="track-details">
+            <div class="detail-row"><span class="detail-label">From</span><span class="detail-val">Ibadan, Oyo State</span></div>
+            <div class="detail-row"><span class="detail-label">To</span><span class="detail-val">Victoria Island, Lagos</span></div>
+            <div class="detail-row"><span class="detail-label">Distance</span><span class="detail-val">128 km</span></div>
+            <div class="detail-row"><span class="detail-label">Pickman</span><span class="detail-val">Adebayo T.</span></div>
+            <div class="detail-row"><span class="detail-label">ETA</span><span class="detail-val">2:30 PM today</span></div>
+          </div>
+          <div class="progress-section">
+            <div class="progress-label">Delivery Progress</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="milestones">
+            <div class="milestone done"><div class="ms-icon done">✓</div><span class="ms-text">Package picked up from Ibadan</span></div>
+            <div class="milestone done"><div class="ms-icon done">✓</div><span class="ms-text">Departed distribution center</span></div>
+            <div class="milestone active"><div class="ms-icon active">→</div><span class="ms-text">En route to Lagos</span></div>
+            <div class="milestone pending"><div class="ms-icon pending">○</div><span class="ms-text">Out for delivery</span></div>
+            <div class="milestone pending"><div class="ms-icon pending">○</div><span class="ms-text">Delivered</span></div>
+          </div>
+          <div class="demo-controls">
+            <button class="btn btn-ghost btn-sm" onclick="restartDemo()">↺ Restart</button>
+            <button class="btn btn-primary btn-sm" onclick="nav('/signup')">Book Delivery</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVICES FULL ══ -->
+<div class="page" id="page-services">
+  <div class="services-hero"><div class="container"><div class="hero-badge" style="margin:0 auto 20px;width:fit-content"><i class="fa-solid fa-truck"></i> Full-Stack Logistics</div><h1>Why Businesses<br>Choose OffScape</h1><p>Live tracking is available now. The rest of our logistics tools are on the way.</p></div></div>
+  <div class="services-grid-wrap"><div class="container"><div class="section-hd"><div class="eyebrow">Our Services</div><h2>Everything your business <span class="hl">needs to deliver</span></h2></div><div class="srv-grid"><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-location-dot"></i></div><h3>Live Delivery Tracking</h3><p>Merchants, riders and customers see the same live trip, from pickup to drop-off.</p><ul class="srv-list"><li>Live GPS tracking with map view</li><li>Rider link shared on WhatsApp, no app needed</li><li>Customer tracking link, no login needed</li><li>Same-day and express delivery options: coming soon</li></ul></div><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-eye"></i></div><h3>Complete Transparency</h3><p>No more guessing where your package is. Everyone on a trip sees the same truth.</p><ul class="srv-list"><li>Distance left and estimated arrival</li><li>One-tap call to the pickman</li><li>Link closes after delivery</li><li>SMS updates and photo confirmation: coming soon</li></ul></div><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-lock"></i></div><h3>Secure Payment Protection (Coming Soon)</h3><p>Escrow and fraud detection are planned to protect your revenue.</p><ul class="srv-list"><li>Paystack escrow payment protection: coming soon</li><li>Advanced fraud detection: coming soon</li><li>Instant payment release on confirmation: coming soon</li><li>Card, transfer, USSD options: coming soon</li></ul></div><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-store"></i></div><h3>Merchant Tools</h3><p>Start with live trips today. A full merchant marketplace comes next.</p><ul class="srv-list"><li>Merchant dashboard with 10 free trips</li><li>Trip history and delivery status</li><li>Product stories and volume discounts: coming soon</li><li>Pickman bidding and selection: coming soon</li></ul></div><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Airtime to Cash (Coming Soon)</h3><p>A OffScape original, still in the works: convert Nigerian network airtime to wallet cash.</p><ul class="srv-list"><li>Conversion up to 78% of airtime value: coming soon</li><li>All major networks: coming soon</li><li>Instant wallet credit: coming soon</li><li>Withdraw to any Nigerian bank: coming soon</li></ul></div><div class="srv-card"><div class="srv-icon"><i class="fa-solid fa-clock"></i></div><h3>Support</h3><p>Reach us on WhatsApp or email today. 24/7 AI support is coming soon.</p><ul class="srv-list"><li>Phone, WhatsApp and email support</li><li>24/7 AI-powered instant support: coming soon</li><li>Proactive delivery monitoring: coming soon</li><li>In-app dispute resolution: coming soon</li></ul></div></div></div></div>
+  <div class="pricing-section"><div class="container"><div class="section-hd"><div class="eyebrow">Pricing</div><h2>Simple, <span class="hl">honest</span> pricing</h2><p>Live tracking is free to start. Paid plans will be announced before they begin.</p></div><div class="pricing-grid"><div class="price-card"><h3>Free Trips</h3><div class="price-amount">10</div><div class="price-desc">Live trips for every new merchant</div><p style="font-size:13px;color:var(--text2);line-height:1.6">Sign in with Google and start tracking. No card needed and no setup fee.</p></div><div class="price-card featured"><h3>Paid Plans</h3><div class="price-amount">Soon</div><div class="price-desc">More trips, more features</div><p style="font-size:13px;color:rgba(255,255,255,.45);line-height:1.6">Subscriptions and delivery fees will be announced clearly before they start. No surprises.</p></div><div class="price-card"><h3>Insurance</h3><div class="price-amount">Soon</div><div class="price-desc">Optional package cover</div><p style="font-size:13px;color:var(--text2);line-height:1.6">Optional coverage for accidental loss or damage is planned for a later release.</p></div></div></div></div>
+  <div class="cta-banner"><div class="cta-glow"></div><div class="container"><h2>Ready to transform your delivery?</h2><p>Start with 10 free live trips.</p><div class="cta-btns"><button class="btn btn-primary btn-lg" onclick="nav('/signup')">Get Started Free</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)" onclick="openSupport()">Talk to Sales</button></div></div></div>
+</div>
+
+<!-- ══ ABOUT FULL ══ -->
+<div class="page" id="page-about">
+  <div class="about-hero"><div class="container"><div class="hero-badge" style="margin:0 auto 20px;width:fit-content">🇳🇬 Born in Nigeria</div><h1>Beyond Delivery.<br>We're Your Partner.</h1><p>We started OffScape because we know what it feels like to have your reputation hang in the balance of unreliable logistics.</p></div></div>
+  <div class="container"><div class="about-story"><div class="about-story-text"><h2>Born from frustration,<br><span>built for success.</span></h2><p>We started OffScape because we know what it feels like to have your business reputation hang in the balance of an unreliable delivery: the lost packages, the unanswered calls, the frustrated customers.</p><p>We are building in the open, one real problem at a time. First, live GPS because "I don't know where my package is" was too common an answer. Next come escrow payments for merchants who were being scammed, and KYC verification because accountability matters.</p><button class="btn btn-primary" onclick="nav('/signup')">Join Our Mission</button></div><div class="about-vis"><div class="about-stat-item"><div class="about-stat-num">Live</div><div class="about-stat-desc">GPS tracking is available now for merchants, riders and customers</div></div><div class="about-stat-item"><div class="about-stat-num">10</div><div class="about-stat-desc">Free trips for every new merchant</div></div><div class="about-stat-item"><div class="about-stat-num">0</div><div class="about-stat-desc">Apps to install for riders and customers</div></div><div class="about-stat-item"><div class="about-stat-num">Soon</div><div class="about-stat-desc">Payments, verification and a full marketplace</div></div></div></div></div>
+  <div class="about-values"><div class="container"><div class="section-hd"><div class="eyebrow">Our Values</div><h2>What makes OffScape <span class="hl">different</span></h2></div><div class="values-grid"><div class="val-card"><div class="val-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3>Total Transparency</h3><p>Real-time tracking gives you and your customers complete visibility from order to delivery.</p></div><div class="val-card"><div class="val-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Built-In Protection (Coming Soon)</h3><p>Integrated escrow and fraud detection are planned to protect your revenue and reputation.</p></div><div class="val-card"><div class="val-icon"><i class="fa-solid fa-bolt"></i></div><h3>Lightning Speed</h3><p>Create a trip in about a minute to meet today's fast-moving Nigerian market demands.</p></div><div class="val-card"><div class="val-icon"><i class="fa-solid fa-handshake"></i></div><h3>True Community</h3><p>We are building a community to share insights, find support, and shape Nigerian logistics together.</p></div><div class="val-card"><div class="val-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Accountability First</h3><p>Live GPS trails make every delivery visible. KYC verification and guarantor checks for pickmans are coming soon.</p></div><div class="val-card"><div class="val-icon">🇳🇬</div><h3>Built for Nigeria</h3><p>Not a foreign app adapted. Designed from day one for Lagos and Ibadan realities.</p></div></div></div></div>
+  <div class="cta-banner"><div class="cta-glow"></div><div class="container"><h2>Ready to grow with us?</h2><p>OffScape is ready to play a gigantic role in your journey to success.</p><div class="cta-btns"><button class="btn btn-primary btn-lg" onclick="nav('/signup')">Become a Member</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)" onclick="switchPage('contact')">Contact Us</button></div></div></div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero"><div class="container"><h1>Get To Know Us</h1><p>We're a team that cares. Reach out and we'll get back to you fast.</p></div></div>
+  <div style="background:var(--bg)"><div class="container"><div class="contact-wrap">
+    <div class="contact-info"><h2>We're here to help</h2><p>Whether you're a merchant looking to scale, a pickman wanting to join, or a customer with a question.</p><div class="contact-items"><div class="contact-item"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div class="ci-text"><strong>Phone</strong><span>(+234) 911-033-9553</span></div></div><div class="contact-item"><div class="ci-icon"><i class="fa-solid fa-envelope"></i></div><div class="ci-text"><strong>General Support</strong><span>support@cabinetoffscape.com</span></div></div><div class="contact-item"><div class="ci-icon"><i class="fa-solid fa-lock"></i></div><div class="ci-text"><strong>Privacy &amp; Legal</strong><span>privacy@offscape.co / legal@offscape.co</span></div></div><div class="contact-item"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="ci-text"><strong>Address</strong><span>OffScape Logistics Ltd, Ibadan, Oyo State, Nigeria</span></div></div><div class="contact-item"><div class="ci-icon"><i class="fa-solid fa-clock"></i></div><div class="ci-text"><strong>Hours</strong><span>Human team 8am–10pm WAT · 24/7 AI support coming soon</span></div></div></div></div>
+    <div class="contact-form-box"><h2>Send us a message</h2><div class="form-row"><div class="form-group"><label>First Name</label><input class="form-input" type="text" placeholder="Adeola"/></div><div class="form-group"><label>Last Name</label><input class="form-input" type="text" placeholder="Fashola"/></div></div><div class="form-group"><label>Email Address</label><input class="form-input" type="email" placeholder="you@example.com"/></div><div class="form-group"><label>I am a</label><select class="form-input"><option>Customer</option><option>Merchant</option><option>Pickman</option><option>Business Partner</option><option>Press / Media</option></select></div><div class="form-group"><label>Message</label><textarea class="form-input" rows="4" placeholder="Tell us how we can help…"></textarea></div><button class="btn btn-primary btn-full" onclick="submitContact()">Send Message →</button></div>
+  </div></div></div>
+</div>
+
+<!-- ══ PRIVACY ══ -->
+<div class="page" id="page-privacy">
+  <div class="legal-hero"><div class="container"><h1>Privacy Policy</h1><div class="legal-meta">Effective Date: April 2026 · OffScape Logistics Ltd, Federal Republic of Nigeria</div></div></div>
+  <div class="container"><div class="legal-body">
+    <div class="legal-toc"><h4>Contents</h4><ul><li><a href="#pp1">1. Introduction</a></li><li><a href="#pp2">2. Data We Collect</a></li><li><a href="#pp3">3. How We Use It</a></li><li><a href="#pp4">4. Data Sharing</a></li><li><a href="#pp5">5. Data Retention</a></li><li><a href="#pp6">6. Security</a></li><li><a href="#pp7">7. Your Rights</a></li><li><a href="#pp8">8. Children</a></li><li><a href="#pp9">9. Changes</a></li><li><a href="#pp10">10. Contact</a></li></ul></div>
+    <div class="legal-content">
+      <div class="legal-highlight"><p>OffScape is committed to protecting your personal information and complies with the Nigeria Data Protection Act 2023 (NDPA) and NDPR.</p></div>
+      <h2 id="pp1">1. Introduction</h2><p>OffScape Logistics Ltd ("OffScape") is committed to protecting the personal information of everyone who uses our platform. This Privacy Policy explains what data we collect, why we collect it, how we use it, how we protect it, and what rights you have over it.</p>
+      <h2 id="pp2">2. Data We Collect</h2><h3>2.1 Information You Provide</h3><p><strong>Merchants:</strong> Your name and email from your Google account, and the trip details you enter, such as the rider's name and phone number and the drop-off location.</p><p><strong>Pickmans and customers:</strong> No account is needed during the live tracking beta. Customer and pickman accounts, rider verification details (such as NIN, vehicle details and guarantor information) and bank details are coming soon, and this policy will be updated before we collect them.</p><h3>2.2 Automatically Collected</h3><p>Device type, IP address and session data. For Pickmans: real-time GPS location is collected only while they have started live tracking on an active trip.</p>
+      <h2 id="pp3">3. How We Use Data</h2><p><strong>Service Delivery:</strong> To create trips, show live location to the merchant and the customer who has the tracking link, and complete deliveries.</p><p><strong>Payments:</strong> Payments are not processed by OffScape during the beta. OffScape never stores card numbers.</p>
+      <h2 id="pp4">4. Data Sharing</h2><p>We use trusted service providers to run OffScape: Google (sign-in), Supabase (database and authentication), Cloudflare (hosting) and OpenFreeMap (map tiles). We will list any additional providers, such as payments or SMS, here when those features launch. <strong>OffScape does not sell, rent, or trade your data to any third party.</strong></p>
+      <h2 id="pp5">5. Data Retention</h2><ul><li><strong>Order records &amp; GPS trails</strong> — 3 years</li><li><strong>Tracking links</strong> — close after delivery, and unused links expire after 3 days</li></ul><p>Retention periods for features that are not yet live will be added when they launch.</p>
+      <h2 id="pp6">6. Data Security</h2><p>Merchants sign in with Google, so OffScape never sees or stores your password. All data is encrypted in transit via TLS. Tracking links use random tokens that cannot be guessed, and riders and customers cannot read other people's trips. Admin access is restricted.</p>
+      <h2 id="pp7">7. Your Rights</h2><ul><li><strong>Right to Access</strong> — Request a copy of your personal data</li><li><strong>Right to Correction</strong> — Update inaccurate information</li><li><strong>Right to Deletion</strong> — Request account and data deletion</li><li><strong>Right to Portability</strong> — Request data in machine-readable format</li></ul><p>Contact: <strong>privacy@offscape.co</strong>. We respond within 30 days.</p>
+      <h2 id="pp8">8. Children</h2><p>OffScape is not intended for persons under 18. Minors discovered will have their accounts immediately suspended and deleted.</p>
+      <h2 id="pp9">9. Changes</h2><p>We update this policy periodically. We will notify registered users via SMS or email. Continued use constitutes acceptance.</p>
+      <h2 id="pp10">10. Contact</h2><p><strong>Privacy:</strong> privacy@offscape.co<br><strong>DPO:</strong> legal@offscape.co<br><strong>Address:</strong> OffScape Logistics Ltd, Ibadan, Oyo State, Nigeria</p>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ TERMS ══ -->
+<div class="page" id="page-terms">
+  <div class="legal-hero"><div class="container"><h1>Terms of Service</h1><div class="legal-meta">Effective Date: April 2026 · OffScape Logistics Ltd, Federal Republic of Nigeria</div></div></div>
+  <div class="container"><div class="legal-body">
+    <div class="legal-toc"><h4>Contents</h4><ul><li><a href="#tos1">1. Acceptance</a></li><li><a href="#tos2">2. Definitions</a></li><li><a href="#tos3">3. Eligibility</a></li><li><a href="#tos4">4. Account Security</a></li><li><a href="#tos5">5. pickman KYC</a></li><li><a href="#tos6">6. Trips</a></li><li><a href="#tos7">7. Fees</a></li><li><a href="#tos8">8. Cancellation</a></li><li><a href="#tos9">9. Package &amp; Insurance</a></li><li><a href="#tos10">10. Disputes</a></li><li><a href="#tos11">11. pickman Conduct</a></li><li><a href="#tos12">12. Prohibited</a></li><li><a href="#tos13">13. Termination</a></li><li><a href="#tos14">14. Governing Law</a></li></ul></div>
+    <div class="legal-content">
+      <div class="legal-highlight"><p>By registering, creating a trip, or accessing any part of the OffScape platform, you agree to be bound by these Terms in their entirety.</p></div>
+      <h2 id="tos1">1. Acceptance of Terms</h2><p>These Terms apply to all users including Customers, Merchants, and Pickmans. OffScape may update these Terms at any time. Continued use after an update constitutes acceptance.</p>
+      <h2 id="tos2">2. Definitions</h2><ul><li><strong>"Platform"</strong> — The OffScape web app and all associated services.</li><li><strong>"Customer"</strong> — Any individual who receives a delivery or opens a tracking link.</li><li><strong>"Merchant"</strong> — Any business creating trips for its deliveries.</li><li><strong>"Pickman"</strong> — Any independent delivery contractor who delivers using an OffScape link.</li><li><strong>"Trip"</strong> — A delivery tracked live on the platform.</li></ul>
+      <h2 id="tos3">3. Eligibility</h2><p>You must be at least 18 years of age to register.</p>
+      <h2 id="tos4">4. Account Security</h2><p>Merchants sign in with Google and are responsible for keeping their Google account secure. Keep tracking links private, because anyone with a link can use it. Notify OffScape immediately at support@offscape.co if you suspect unauthorised access.</p>
+      <h2 id="tos5">5. Pickman Verification and KYC</h2><p>Identity verification for Pickmans, including NIN, driver's licence, vehicle insurance, plate photograph and a guarantor form, is coming soon. Until then, Merchants are responsible for the riders they invite to deliver.</p>
+      <h2 id="tos6">6. Trip Creation</h2><p>Merchants are responsible for accurate drop-off locations and rider details.</p>
+      <h2 id="tos7">7. Fees and Payments</h2><p>During the beta, live tracking is free, with 10 free trips for every Merchant. Payments between Customers, Merchants and Pickmans take place directly between them, outside OffScape. Paid plans, delivery fees and platform fees will be announced clearly before they start.</p>
+      <h2 id="tos8">8. Cancellation Policy</h2><p>A trip that has not started can be left unused, and unused tracking links expire after 3 days. A trip marked delivered cannot be reopened. Order cancellation and refund rules will be added when ordering and payments launch.</p>
+      <h2 id="tos9">9. Package Responsibility and Insurance</h2><h3>Prohibited Items</h3><ul><li>Illegal substances or items prohibited under Nigerian law</li><li>Firearms, ammunition, or explosive materials</li><li>Live animals or human remains</li><li>Cash exceeding ₦10,000 in value</li></ul>
+      <h2 id="tos10">10. Dispute Resolution</h2><p>Contact support through the details on our Contact page to raise a dispute. In-app dispute resolution is coming soon.</p>
+      <h2 id="tos11">11. Pickman Conduct</h2><p>Pickmans agree to: maintain professional conduct, handle all packages with care, never open or tamper with packages, communicate proactively about delays.</p>
+      <h2 id="tos12">12. Prohibited Conduct</h2><ul><li>Providing false identity during registration or KYC</li><li>Manipulating GPS location data</li><li>Coordinating off-platform transactions to avoid fees once fees apply</li><li>Creating fake trips, reviews, or accounts</li></ul>
+      <h2 id="tos13">13. Termination</h2><p>OffScape may suspend or terminate any account where a User violates these Terms. Once wallets launch, balances above ₦500 will be refunded within 10 business days upon closure.</p>
+      <h2 id="tos14">14. Governing Law</h2><p>These Terms are governed by the laws of the Federal Republic of Nigeria. Disputes shall be subject to the jurisdiction of the courts of Oyo State, Nigeria.</p>
+    </div>
+  </div></div>
+</div>
+
+</div><!-- #app -->
+
+<div id="app-container" style="display:none"></div>
+
+<!-- FOOTER -->
+<footer class="footer" id="mainFooter">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span><img style="height: 50px; width: auto; cursor: pointer" src="/assets/images/OffScape_Logo.png" alt="OffScape Logo"></span> Logistics</div>
+        <p>Your reliable delivery partner in Ibadan &amp; Lagos. Fast, secure, and professional — built for the Nigerian hustle.</p>
+        <div class="social-row">
+          <a class="social-btn" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="social-btn" href="#" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a class="social-btn" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="social-btn" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="social-btn" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#" data-page="tracking">Map Tracking</a></li>
+          <li><a href="#" data-page="services">All Services</a></li>
+          <li><a href="#" onclick="nav('/signup')">Get Started Free</a></li>
+          <li><a href="#" onclick="nav('/signin')">Sign In</a></li>
+          <li><a href="https://open.spotify.com/show/13c1zqnKUuTCWG7HPcUcGM" onclick="switchPage('home')">Clay Mic Podcast</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" data-page="about">About OffScape</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
+          <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+          <li><a href="#" data-page="terms">Terms of Service</a></li>
+          <li><a href="#" onclick="nav('/careers')">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <div class="footer-contact-item"><span class="fc-icon"><i class="fa-solid fa-phone"></i></span><div class="fc-text">(+234) 911-033-9553</div></div>
+        <div class="footer-contact-item"><span class="fc-icon"><i class="fa-solid fa-envelope"></i></span><div class="fc-text">support@cabinetoffscape.com</div></div>
+        <div class="footer-contact-item"><span class="fc-icon"><i class="fa-solid fa-location-dot"></i></span><div class="fc-text">Ibadan, Oyo State, Nigeria</div></div>
+        <div class="footer-contact-item"><span class="fc-icon"><i class="fa-solid fa-clock"></i></span><div class="fc-text">Human 8am–10pm WAT · AI support soon</div></div>
+        <div style="margin-top:14px"><span style="display:inline-block;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.25);border-radius:50px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--success)">● Live Tracking Beta</span></div>
+      </div>
+    </div>
+
+    <!-- FOOTER BOTTOM — AgS Team credit -->
+    <div class="footer-bottom">
+      <div class="ags-credit">
+        <div class="ags-dot"></div>
+        Crafted and Powered By&nbsp;<strong>Ageless Team</strong>,&nbsp;2026
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#" data-page="privacy">Privacy</a>
+        <a href="#" data-page="terms">Terms</a>
+        <a href="#" data-page="contact">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AI SUPPORT FLOAT -->
+<div class="support-fab">
+  <div class="support-panel" id="supportPanel">
+    <div class="support-head">
+      <div class="support-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div class="support-head-info"><strong>Scape AI Support</strong><span>● Online · Typically replies instantly</span></div>
+      <button class="support-close" id="supportClose">✕</button>
+    </div>
+    <div class="support-messages" id="supportMessages">
+      <div class="msg-bubble bot">👋 Hi! I'm Scape, OffScape's AI support agent. How can I help you today?</div>
+      <div class="msg-bubble bot">I can help with tracking, booking a delivery, pickman verification, payments, or any OffScape questions.</div>
+    </div>
+    <div class="support-quick-btns">
+      <button class="quick-btn" onclick="quickReply('Track my package')"><i class="fa-solid fa-box"></i> Track Package</button>
+      <button class="quick-btn" onclick="quickReply('Book a delivery')"><i class="fa-solid fa-truck"></i> Book Delivery</button>
+      <button class="quick-btn" onclick="quickReply('Payment help')"><i class="fa-solid fa-credit-card"></i> Payment</button>
+      <button class="quick-btn" onclick="quickReply('Become a pickman')"><i class="fa-solid fa-motorcycle"></i> Join as Pickman</button>
+    </div>
+    <div class="support-input-row">
+      <input class="support-input" id="supportInput" type="text" placeholder="Type your message…" onkeydown="if(event.key==='Enter')sendSupport()"/>
+      <button class="support-send" onclick="sendSupport()">➤</button>
+    </div>
+  </div>
+  <button class="fab-btn" id="fabBtn" onclick="openSupport()" aria-label="Open AI Support">
+    <span class="fab-ping"></span><i class="fa-solid fa-robot"></i>
+  </button>
+</div>
+
+<div id="toast-wrap"></div>
+
+
+<script src="./js/home.js"></script>
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
